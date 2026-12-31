@@ -1,0 +1,20 @@
+name: Offline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check runner and reference cases
+        run: |
+          python3 -B selftest.py
+          python3 -B tools/export_cases.py --check
+          python3 -B mms.py preview all
+          python3 -B tools/check_vnc.py
+          bash -n menu.sh
+          bash -n run.sh
+          bash -n vnc/MMS_VNC.txt

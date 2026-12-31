@@ -1,0 +1,1116 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MMS · 远程测试台</title><style>body{background:#f4f7fa;color:#142c41;font:17px/1.7 system-ui;margin:5vh auto;padding:0 5vw;max-width:840px}section{background:white;padding:24px;border-radius:16px;margin:18px 0}button{background:#006855;color:white;font:bold 17px system-ui;border:none;border-radius:8px;padding:12px 18px;cursor:pointer}button:hover{background:#004c40}textarea{display:block;width:100%;box-sizing:border-box;font:14px/1.5 monospace;margin:14px 0;padding:10px;border:1px solid #ccd8df;border-radius:8px}small,summary{color:#216756}h1,h2{line-height:1.3}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}output{margin-left:12px}</style><small>数字 VLSI　/　MMS　/　ALPS</small><h1>远程测试台</h1><p>在本机复制，在 TEDHub 剪贴板点「发送到远程」，然后到黑色终端右键粘贴并按回车。首次运行只在个人目录创建 MMS_Desk，不联网，不需要密码。脚本内容可在页面底部展开查看。</p><section><h2>首次安装并打开菜单</h2><button onclick="copyIt(1)">复制完整安装命令</button><output id="o1"></output><textarea readonly rows="4" id="t1">python3 - &lt;&lt;&#x27;MMS_INSTALL&#x27; &amp;&amp; bash &quot;$HOME/MMS_Desk/menu.sh&quot;
+import base64,hashlib,json,sys,zlib
+from pathlib import Path
+if sys.version_info &lt; (3,7):sys.exit(&#x27;Need Python 3.7+&#x27;)
+b=base64.b64decode(&quot;&quot;&quot;
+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
+Vulz
+&quot;&quot;&quot;)
+if hashlib.sha256(b).hexdigest()!=&#x27;b933af0dd9da5c23f6544752bb65b7e942286584b08debf5bc0742a2c8ed7584&#x27;:sys.exit(&#x27;Incomplete paste. Retry.&#x27;)
+files=json.loads(zlib.decompress(b).decode())
+d=Path.home()/&#x27;MMS_Desk&#x27;
+d.mkdir(exist_ok=True)
+for name,text in files.items():
+    p=d/name
+    if p.exists() and p.read_bytes()!=text.encode():sys.exit(&#x27;Existing file differs: &#x27;+str(p))
+for name,text in files.items():
+    p=d/name
+    if not p.exists():
+        with p.open(&#x27;x&#x27;,encoding=&#x27;utf8&#x27;) as f:f.write(text)
+for name in [&#x27;dut&#x27;,&#x27;runs&#x27;]:(d/name).mkdir(exist_ok=True)
+print(&#x27;MMS ready:&#x27;,d)
+MMS_INSTALL
+</textarea>安装后输入 1 跑教程反相器。看到 ALPS OK 后输入 2 导入组员网表，输入 3 初测。若终端停在 &gt; 且没有菜单，按 Ctrl+C 后重新完整粘贴。</section><section><h2>下次启动</h2><button onclick="copyIt(2)">复制启动命令</button><output id="o2"></output><textarea id="t2" rows="1" readonly>bash ~/MMS_Desk/menu.sh</textarea>原始网表放在 ~/MMS_Desk/dut/，每次运行结果保存在 ~/MMS_Desk/runs/。首次默认高有效复位、1.0 V、5000 ps，可按 8 修改。9 仅预览。面积为估算值。</section><details><summary>查看安装包内全部源码</summary><h3>mms.py</h3><pre>#!/usr/bin/env python3
+&quot;&quot;&quot;MMS ALPS test runner. No DUT implementation is supplied.&quot;&quot;&quot;
+import argparse, csv, datetime, hashlib, itertools, math, re, shutil, subprocess, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+LIB = &quot;/share/data/vlsi-a_f26/SMIC40NLL/models/hspice/l0040ll_v1p4_1r.lib&quot;
+CORNERS = dict(tt=&quot;tt&quot;, ff=&quot;ff&quot;, sf=&quot;snfp&quot;, fs=&quot;fnsp&quot;, ss=&quot;ss&quot;)
+NAMES = dict(cmp=&quot;MMS_CMP&quot;, reg=&quot;MMS_REG_CTRL&quot;, top=&quot;MMS_26F&quot;)
+
+
+def bus(x):
+    return [x + str(i) for i in range(7, -1, -1)]
+
+
+def bits(x):
+    return [(x &gt;&gt; i) &amp; 1 for i in range(7, -1, -1)]
+
+
+D = bus(&quot;data&quot;)
+Q = bus(&quot;max_q&quot;) + bus(&quot;min_q&quot;)
+F = [&quot;gt_max&quot;, &quot;lt_min&quot;]
+CTRL = [&quot;clk&quot;, &quot;reset&quot;, &quot;start&quot;, &quot;valid&quot;]
+PORTS = {
+    &quot;cmp&quot;: (D + Q, F),
+    &quot;reg&quot;: (CTRL + D + F, Q),
+    &quot;top&quot;: (CTRL + D, bus(&quot;max&quot;) + bus(&quot;min&quot;)),
+}
+
+
+def save(p, rows):
+    with p.open(&quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf8&quot;) as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def cases(k, full):
+    if k == &quot;cmp&quot;:
+        for d, h, l in [
+            (0, 0, 0),
+            (1, 0, 0),
+            (0, 0, 0),
+            (-128, 0, 0),
+            (0, 0, 0),
+            (-5, 0, 0),
+            (-5, -5, -9),
+            (-5, -6, -9),
+            (-5, -1, -4),
+            (-128, 127, -128),
+            (127, 126, -128),
+            (-128, 0, -127),
+            (0, -1, -128),
+            (0, 127, 1),
+            (127, 127, -128),
+        ]:
+            yield dict(data=d, max_q=h, min_q=l), bits(d) + bits(h) + bits(l), [
+                int(d &gt; h),
+                int(d &lt; l),
+            ]
+        return
+    # Raw inputs launch at the preceding rising edge. Insert a between-edge reset during row 5.
+    rows = [
+        (1, 0, 0),
+        (0, 1, -5),
+        (0, 1, 7),
+        (0, 0, -128),
+        (0, 1, -12),
+        (0, 0, 0),
+        (0, 1, 9),
+        (1, 1, 127),
+        (0, 1, 0),
+        (0, 1, -128),
+        (0, 1, 127),
+        (0, 0, 0),
+        (1, 0, 0),
+        (0, 1, -1),
+        (0, 0, 42),
+    ]
+    if full:
+        for n in range(1, 33):
+            rows.append((1, 0, 0))
+            rows.extend((0, 1, (i * 73 + n) % 201 - 100) for i in range(n - 1))
+            rows.extend([(0, 1, 127 if n % 2 else -128), (0, 0, 0)])
+    h = l = 0
+    seen = False
+    for i, (st, v, d) in enumerate(rows):
+        if i == 6:
+            h = l = 0
+            seen = False
+        gt, lt = int(d &gt; h), int(d &lt; l)
+        if st:
+            h = l = 0
+            seen = False
+        elif v:
+            if not seen:
+                h = l = d
+            else:
+                h, l = max(h, d), min(l, d)
+            seen = True
+        yield dict(
+            start=st,
+            valid=v,
+            data=d,
+            gt_ref=gt,
+            lt_ref=lt,
+            reset_before=int(i == 6),
+            max_expected=h,
+            min_expected=l,
+        ), [st, v] + bits(d) + ([gt, lt] if k == &quot;reg&quot; else []), bits(h) + bits(l)
+
+
+def num(x):
+    m = re.fullmatch(
+        r&quot;([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)(meg|[tgkmunpfa]?)&quot;, x.lower()
+    )
+    if not m:
+        raise ValueError(x)
+    z = (
+        float(m[1])
+        * 10
+        ** dict(
+            zip(
+                [&quot;t&quot;, &quot;g&quot;, &quot;meg&quot;, &quot;k&quot;, &quot;&quot;, &quot;m&quot;, &quot;u&quot;, &quot;n&quot;, &quot;p&quot;, &quot;f&quot;, &quot;a&quot;],
+                range(12, -19, -3),
+            )
+        )[m[2]]
+    )
+    if not math.isfinite(z):
+        raise ValueError(x)
+    return z
+
+
+def inspect(path, k):
+    text = re.sub(
+        r&quot;\n[ \t]*\+&quot;, &quot; &quot;, path.read_text(encoding=&quot;utf8&quot;, errors=&quot;replace&quot;).lower()
+    )
+    defs = {}
+    cur = None
+    for line in text.splitlines():
+        t = line.split(&quot;$&quot;)[0].split()
+        if not t or t[0].startswith(&quot;*&quot;):
+            continue
+        if t[0] in (&quot;.global&quot;, &quot;.end&quot;, &quot;.tran&quot;, &quot;.lib&quot;):
+            raise ValueError(&quot;DUT contains &quot; + t[0])
+        if t[0] == &quot;.subckt&quot;:
+            cur = t[1]
+            defs[cur] = (t[2:], [])
+        elif t[0] == &quot;.ends&quot;:
+            cur = None
+        elif cur:
+            defs[cur][1].append(line.split(&quot;$&quot;)[0].strip())
+    name = NAMES[k].lower()
+    pins = defs[name][0]
+    want = sum(PORTS[k], [])
+    if [x if x != &quot;vaild&quot; else &quot;valid&quot; for x in pins] != want:
+        raise ValueError(&quot;pin mismatch &quot; + str(pins))
+
+    def size(n, stack):
+        if n in stack:
+            raise ValueError(&quot;recursive subckt&quot;)
+        count = area = 0
+        for line in defs[n][1]:
+            t = re.sub(r&quot;\s*=\s*&quot;, &quot;=&quot;, line).split()
+            p = dict(x.split(&quot;=&quot;, 1) for x in t if &quot;=&quot; in x)
+            mult = num(p.get(&quot;m&quot;, &quot;1&quot;))
+            if line[0] == &quot;m&quot;:
+                if &quot;nf&quot; in p or &quot;fingers&quot; in p:
+                    raise ValueError(&quot;finger convention&quot;)
+                count += mult
+                area += num(p[&quot;w&quot;]) * num(p[&quot;l&quot;]) * mult * 1e12
+            elif line[0] == &quot;x&quot;:
+                child = [x for x in t[1:] if &quot;=&quot; not in x and x != &quot;params:&quot;][-1]
+                if set(p) - {&quot;m&quot;}:
+                    raise ValueError(&quot;instance parameters&quot;)
+                c, a = size(child, stack + [n])
+                count += mult * c
+                area += mult * a
+            elif line[0] not in &quot;rc.&quot;:
+                raise ValueError(&quot;unsupported device&quot;)
+        return count, area
+
+    try:
+        c, a = size(name, [])
+        if not c:
+            raise ValueError(&quot;empty&quot;)
+    except (ValueError, KeyError, IndexError):
+        c = a = &quot;NA&quot;
+    return (
+        c,
+        a,
+        (&quot;valid differs from template&quot; if k == &quot;top&quot; and pins[3] != &quot;vaild&quot; else &quot;&quot;),
+    )
+
+
+def deck(k, rows, T, V, corner, opt, edges=None):
+    ins, outs = PORTS[k]
+    seq = k != &quot;cmp&quot;
+    n = len(rows)
+    stop = (n + 4.5) * T
+    lines = [
+        &quot;* MMS verification &quot; + k,
+        &quot;.lib &#x27;%s&#x27; %s&quot; % (opt.lib, CORNERS[corner]),
+        &quot;.temp 25&quot;,
+        &quot;.option post=binary&quot;,
+        &quot;.global vdd! gnd!&quot;,
+        &quot;.include &#x27;dut.sp&#x27;&quot;,
+        &quot;VSS gnd! 0 0&quot;,
+        &quot;VVDD vdd! 0 %.10g&quot; % V,
+        &quot;VDRV drv 0 %.10g&quot; % V,
+    ]
+    add = lines.append
+    # Course tutorial inverter, isolated supply. Only the prescribed fixture is instantiated.
+    for x in ins:
+        for j, (a, b) in enumerate([(&quot;raw_&quot; + x, &quot;mid_&quot; + x), (&quot;mid_&quot; + x, x)]):
+            for ch, rail, width in [(&quot;n&quot;, &quot;gnd!&quot;, opt.wn), (&quot;p&quot;, &quot;drv&quot;, opt.wp)]:
+                add(
+                    &quot;M%s%d%s %s %s %s %s %s11ll_ckt w=%gn l=%gn&quot;
+                    % (ch, j, x, b, a, rail, rail, ch, width * 4**j, opt.length)
+                )
+    for x in outs:
+        add(&quot;CL%s %s 0 20f&quot; % (x, x))
+    add(&quot;XDUT &quot; + &quot; &quot;.join(ins + outs) + &quot; &quot; + NAMES[k])
+
+    def pwl(x, initial, events):
+        add(&quot;V%s raw_%s 0 DC %.10g PWL(0 %.10g&quot; % (x, x, initial * V, initial * V))
+        last = initial
+        for t, b in events:
+            if last != b:
+                add(&quot;+ %.9fp %.10g %.9fp %.10g&quot; % (t, last * V, t + 10, b * V))
+                last = b
+        add(&quot;+ %.9fp %.10g)&quot; % (stop, last * V))
+
+    if seq:
+        add(
+            &quot;Vclk raw_clk 0 DC 0 PULSE(0 %.10g %gp 10p 10p %gp %gp)&quot;
+            % (V, T, T / 2 - 10, T)
+        )
+        r = int(opt.reset == &quot;high&quot;)
+        pwl(&quot;reset&quot;, r, [(1.5 * T, 1 - r), (8.32 * T, r), (8.74 * T, 1 - r)])
+    for j, x in enumerate(ins[2:] if seq else ins):
+        pwl(x, 0, [((i + 2) * T, row[1][j]) for i, row in enumerate(rows)])
+    add(&quot;.tran %gp %gp 0 %gp&quot; % (min(2, T / 200), stop, min(2, T / 200)))
+    checks = []
+    if seq:
+        for i in range(n + 4):
+            add(&quot;.meas tran ck%d WHEN V(clk)=%.10g RISE=%d&quot; % (i, V / 2, i + 1))
+        if edges is None:
+            return &quot;\n&quot;.join(lines + [&quot;.end&quot;, &quot;&quot;]), checks
+
+    def check(label, lo, hi, expected):
+        for x, b in zip(outs, expected):
+            name = &quot;q%d&quot; % len(checks)
+            checks.append(
+                dict(id=name, cycle=label, pin=x, expected=b, from_ps=lo, to_ps=hi)
+            )
+            add(
+                &quot;.meas tran %s %s V(%s) FROM=%.9fp TO=%.9fp&quot;
+                % (name, &quot;MIN&quot; if b else &quot;MAX&quot;, x, lo, hi)
+            )
+
+    for i, (_, _, out) in enumerate(rows):
+        if seq:
+            a, b = edges[i + 2], edges[i + 3]
+            if i == 5:
+                check(&quot;5_async&quot;, 8.67 * T, 8.73 * T, [0] * 16)
+                out = [0] * 16
+            check(str(i), b - 0.1 * T, b, out)
+        else:
+            check(str(i), (i + 2.9) * T, (i + 3) * T, out)
+    # Four isolated bit transitions; each target must occur within its vector.
+    if not seq:
+        for j, (pin, out, edge) in enumerate(
+            [
+                (&quot;data0&quot;, &quot;gt_max&quot;, &quot;RISE&quot;),
+                (&quot;data0&quot;, &quot;gt_max&quot;, &quot;FALL&quot;),
+                (&quot;data7&quot;, &quot;lt_min&quot;, &quot;RISE&quot;),
+                (&quot;data7&quot;, &quot;lt_min&quot;, &quot;FALL&quot;),
+            ]
+        ):
+            td = (3 + j) * T
+            for label, node in [(&quot;ti&quot;, pin), (&quot;to&quot;, out)]:
+                add(
+                    &quot;.meas tran %s%d WHEN V(%s)=%.10g %s=1 TD=%gp&quot;
+                    % (label, j, node, V / 2, edge, td)
+                )
+    start = edges[2] if seq else 2 * T
+    end = edges[n + 2] if seq else (n + 2) * T
+    add(&quot;.meas tran i_avg AVG I(VVDD) FROM=%.9fp TO=%.9fp&quot; % (start, end))
+    add(&quot;.meas tran p_avg PARAM=&#x27;-i_avg*%.10g&#x27;&quot; % V)
+    add(&quot;.meas tran e_cyc PARAM=&#x27;p_avg*%.12g&#x27;&quot; % ((end - start) * 1000 / n))
+    return &quot;\n&quot;.join(lines + [&quot;.end&quot;, &quot;&quot;]), checks
+
+
+def parse(text):
+    out = {}
+    tokens = []
+    for line in text.lower().splitlines():
+        line = line.strip()
+        if not line or line.startswith((&quot;$&quot;, &quot;*&quot;, &quot;.&quot;, &quot;;&quot;, &quot;#&quot;)):
+            continue
+        m = re.match(r&quot;^(\w+)\s*=\s*([^\s,]+)&quot;, line)
+        if m:
+            try:
+                out[m[1]] = num(m[2])
+            except ValueError:
+                pass
+        else:
+            tokens.extend(line.split())
+    for i, x in enumerate(tokens):
+        if (
+            re.fullmatch(r&quot;[a-z_][a-z0-9_#]*&quot;, x)
+            and not x[0].isdigit()
+            and x not in (&quot;failed&quot;, &quot;nan&quot;)
+        ):
+            continue
+        if i and len(tokens) == 2 * i:
+            for name, val in zip(tokens[:i], tokens[i : 2 * i]):
+                try:
+                    out[name] = num(val)
+                except ValueError:
+                    pass
+        break
+    return out
+
+
+def sim(folder, tag, code):
+    (folder / (tag + &quot;.sp&quot;)).write_text(code)
+    with (folder / (tag + &quot;.lis&quot;)).open(&quot;w&quot;) as log:
+        subprocess.run(
+            [&quot;alps&quot;, &quot;-mt&quot;, &quot;4&quot;, &quot;-o&quot;, tag, tag + &quot;.sp&quot;],
+            cwd=str(folder),
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            check=True,
+        )
+    p = folder / (tag + &quot;.mt0&quot;)
+    values = parse(p.read_text(errors=&quot;replace&quot;))
+    with (folder / (tag + &quot;.lis&quot;)).open(&quot;a&quot;) as log:
+        log.write(&quot;\n--- ALPS mt0 ---\n&quot; + p.read_text(errors=&quot;replace&quot;))
+    return values
+
+
+def judge(checks, values, V):
+    bad = []
+    for c in checks:
+        y = values.get(c[&quot;id&quot;])
+        b = c[&quot;expected&quot;]
+        ok = y is not None and (y &gt;= 0.7 * V if b else y &lt;= 0.3 * V)
+        c.update(
+            worst_V=y, status=&quot;PASS&quot; if ok else (&quot;MISSING&quot; if y is None else &quot;FAIL&quot;)
+        )
+        if not ok:
+            bad.append(c[&quot;cycle&quot;] + &quot;/&quot; + c[&quot;pin&quot;])
+    return bad
+
+
+def run(opt):
+    stamp = datetime.datetime.now().strftime(&quot;%Y%m%d_%H%M%S_%f&quot;)
+    root = ROOT / &quot;runs&quot; / stamp
+    root.mkdir(parents=True)
+    shutil.copy2(__file__, root / &quot;mms.py&quot;)
+    (root / &quot;args.txt&quot;).write_text(repr(vars(opt)))
+    results = []
+    print(root, flush=True)
+    for k in NAMES if opt.module == &quot;all&quot; else [opt.module]:
+        paths = list(
+            (ROOT / &quot;dut&quot;).glob(&quot;MMS[0-9][0-9].sp&quot; if k == &quot;top&quot; else NAMES[k] + &quot;.sp&quot;)
+        )
+        rows = list(cases(k, opt.full))
+        save(
+            root / (k + &quot;_inputs.csv&quot;),
+            [
+                dict(i=i, **r[0], expected=&quot;&quot;.join(map(str, r[2])))
+                for i, r in enumerate(rows)
+            ],
+        )
+        conditions = (
+            itertools.product(CORNERS, range(90, 111, opt.step))
+            if opt.mode == &quot;pvt&quot;
+            else [(&quot;tt&quot;, 100)]
+        )
+        for corner, pct in conditions:
+            for T in opt.periods:
+                V = round(opt.vnom * pct / 100, 9)
+                folder = root / (&quot;%s_%s_%d_%gps&quot; % (k, corner, pct, T))
+                folder.mkdir()
+                res = dict(
+                    module=k,
+                    corner=corner,
+                    V=V,
+                    T_ps=T,
+                    status=&quot;ERROR&quot;,
+                    first=&quot;&quot;,
+                    P_uW=&quot;&quot;,
+                    cmp_max_delay_ps=&quot;&quot;,
+                    E_fJ=&quot;&quot;,
+                    ET_fJ_ps=&quot;&quot;,
+                    mos_count=&quot;&quot;,
+                    sum_WL_um2=&quot;&quot;,
+                    sha256=&quot;&quot;,
+                    note=&quot;&quot;,
+                )
+                results.append(res)
+                try:
+                    if opt.mode != &quot;preview&quot;:
+                        if len(paths) != 1:
+                            raise ValueError(
+                                &quot;need one dut/&quot;
+                                + (&quot;MMSxx.sp&quot; if k == &quot;top&quot; else NAMES[k] + &quot;.sp&quot;)
+                            )
+                        p = folder / &quot;dut.sp&quot;
+                        shutil.copyfile(paths[0], p)
+                        res[&quot;sha256&quot;] = hashlib.sha256(p.read_bytes()).hexdigest()
+                        res[&quot;mos_count&quot;], res[&quot;sum_WL_um2&quot;], res[&quot;note&quot;] = inspect(p, k)
+                        if not Path(opt.lib).is_file():
+                            raise FileNotFoundError(opt.lib)
+                    edges = None
+                    if k != &quot;cmp&quot;:
+                        cal, _ = deck(k, rows, T, V, corner, opt)
+                        if opt.mode == &quot;preview&quot;:
+                            (folder / &quot;clock.sp&quot;).write_text(cal)
+                            edges = [(i + 1) * T + 5 for i in range(len(rows) + 4)]
+                        else:
+                            m = sim(folder, &quot;clock&quot;, cal)
+                            edges = [m[&quot;ck%d&quot; % i] * 1e12 for i in range(len(rows) + 4)]
+                            if any(
+                                not 0 &lt; e - (i + 1) * T &lt; 0.3 * T
+                                for i, e in enumerate(edges)
+                            ):
+                                raise ValueError(&quot;clock missing or excessive skew&quot;)
+                    code, checks = deck(k, rows, T, V, corner, opt, edges)
+                    save(folder / &quot;expected.csv&quot;, checks)
+                    if opt.mode == &quot;preview&quot;:
+                        (folder / &quot;preview.sp&quot;).write_text(
+                            &quot;* PREVIEW ONLY - nominal clock edges\n&quot; + code
+                        )
+                        res[&quot;status&quot;] = &quot;PREVIEW&quot;
+                    else:
+                        m = sim(folder, &quot;test&quot;, code)
+                        bad = judge(checks, m, V)
+                        save(folder / &quot;actual.csv&quot;, checks)
+                        if edges and any(
+                            abs(m[&quot;ck%d&quot; % i] * 1e12 - e) &gt; 1
+                            for i, e in enumerate(edges)
+                        ):
+                            raise ValueError(&quot;clock changed between runs&quot;)
+                        if bad:
+                            res[&quot;first&quot;] = bad[0]
+                        if any(c[&quot;status&quot;] == &quot;MISSING&quot; for c in checks):
+                            raise ValueError(&quot;incomplete measurements&quot;)
+                        if k == &quot;cmp&quot; and not bad:
+                            delay = []
+                            for j in range(4):
+                                a, b = m[&quot;ti%d&quot; % j] * 1e12, m[&quot;to%d&quot; % j] * 1e12
+                                if not (3 + j) * T &lt;= a &lt;= b &lt; (4 + j) * T:
+                                    raise ValueError(&quot;invalid delay crossing&quot;)
+                                delay.append(b - a)
+                            res[&quot;cmp_max_delay_ps&quot;] = max(delay)
+                        power = m[&quot;p_avg&quot;]
+                        energy = m[&quot;e_cyc&quot;]
+                        if (
+                            power &lt;= 0
+                            or energy &lt;= 0
+                            or not math.isclose(power, -V * m[&quot;i_avg&quot;], rel_tol=0.005)
+                            or not math.isclose(energy, power * T * 1000, rel_tol=0.01)
+                        ):
+                            raise ValueError(&quot;check power/supply/window&quot;)
+                        res.update(
+                            status=&quot;FAIL&quot; if bad else &quot;PASS&quot;,
+                            P_uW=power * 1e6,
+                            E_fJ=energy,
+                            ET_fJ_ps=energy * T,
+                        )
+                except Exception as ex:
+                    res[&quot;note&quot;] += &quot; &quot; + repr(ex)
+                print(
+                    k,
+                    corner,
+                    V,
+                    T,
+                    res[&quot;status&quot;],
+                    res[&quot;first&quot;],
+                    res[&quot;note&quot;],
+                    flush=True,
+                )
+                save(root / &quot;summary.csv&quot;, results)
+                if res[&quot;status&quot;] == &quot;ERROR&quot;:
+                    break
+            if res[&quot;status&quot;] == &quot;ERROR&quot;:
+                break
+    best = []
+    for k in sorted(set(r[&quot;module&quot;] for r in results)):
+        need = 5 * (20 // opt.step + 1) if opt.mode == &quot;pvt&quot; else 1
+        for t in sorted(opt.periods):
+            good = [
+                r
+                for r in results
+                if r[&quot;module&quot;] == k and r[&quot;T_ps&quot;] == t and r[&quot;status&quot;] == &quot;PASS&quot;
+            ]
+            if len(good) == need:
+                best.append(
+                    next(
+                        r
+                        for r in good
+                        if r[&quot;corner&quot;] == &quot;tt&quot; and r[&quot;V&quot;] == round(opt.vnom, 9)
+                    )
+                )
+                break
+    if best:
+        save(root / &quot;shortest_pass.csv&quot;, best)
+    return int(
+        any(r[&quot;status&quot;] == &quot;ERROR&quot; for r in results)
+        or (
+            opt.mode != &quot;preview&quot;
+            and len(best) != len(set(r[&quot;module&quot;] for r in results))
+        )
+    )
+
+
+def options(args=None):
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument(&quot;mode&quot;, choices=[&quot;preview&quot;, &quot;smoke&quot;, &quot;speed&quot;, &quot;pvt&quot;])
+    ap.add_argument(&quot;module&quot;, choices=[&quot;all&quot;] + list(NAMES), default=&quot;all&quot;, nargs=&quot;?&quot;)
+    ap.add_argument(&quot;--reset&quot;, choices=[&quot;high&quot;, &quot;low&quot;], default=&quot;high&quot;)
+    ap.add_argument(&quot;--vnom&quot;, type=float, default=1.0)
+    ap.add_argument(&quot;--periods&quot;)
+    ap.add_argument(&quot;--step&quot;, type=int, choices=[1, 2, 5, 10], default=10)
+    ap.add_argument(&quot;--full&quot;, action=&quot;store_true&quot;)
+    ap.add_argument(&quot;--lib&quot;, default=LIB)
+    for k, v in [(&quot;wn&quot;, 108), (&quot;wp&quot;, 216), (&quot;length&quot;, 36)]:
+        ap.add_argument(&quot;--&quot; + k, type=float, default=v)
+    o = ap.parse_args(args)
+    o.periods = sorted(
+        set(
+            map(
+                int,
+                (
+                    o.periods
+                    or (
+                        &quot;5000,3000,2000,1500,1000,800,600,400,300,200&quot;
+                        if o.mode == &quot;speed&quot;
+                        else &quot;5000&quot;
+                    )
+                ).split(&quot;,&quot;),
+            )
+        ),
+        reverse=True,
+    )
+    if (
+        not 0 &lt; o.vnom &lt;= 1.1
+        or min(o.periods) &lt; 100
+        or min(o.wn, o.wp) &lt; 108
+        or o.length &lt; 36
+    ):
+        ap.error(&quot;check supply, period or driver dimensions&quot;)
+    return o
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(run(options()))
+</pre><h3>selftest.py</h3><pre>&quot;&quot;&quot;Offline software tests only. Does not create simulation data.&quot;&quot;&quot;
+
+import unittest, math
+import mms as m
+
+
+class Tests(unittest.TestCase):
+    def test_cmp(self):
+        rows = list(m.cases(&quot;cmp&quot;, False))
+        self.assertEqual(
+            [&quot;&quot;.join(map(str, r[2])) for r in rows],
+            &quot;00 10 00 01 00 01 00 10 01 00 10 01 10 01 00&quot;.split(),
+        )
+
+    def test_signed(self):
+        for i in range(-128, 128):
+            self.assertEqual(m.bits(i), list(map(int, format(i % 256, &quot;08b&quot;))))
+
+    def test_stream(self):
+        for k in [&quot;reg&quot;, &quot;top&quot;]:
+            data = []
+            lengths = []
+            for i, (r, stim, out) in enumerate(m.cases(k, True)):
+                if r[&quot;reset_before&quot;]:
+                    data = []
+                if r[&quot;start&quot;]:
+                    data = []
+                elif r[&quot;valid&quot;]:
+                    data.append(r[&quot;data&quot;])
+                elif i &gt;= 15:
+                    lengths.append(len(data))
+                    self.assertIn(
+                        r[&quot;max_expected&quot;] if len(data) % 2 else r[&quot;min_expected&quot;],
+                        [-128, 127],
+                    )
+                self.assertEqual(
+                    out, m.bits(max(data or [0])) + m.bits(min(data or [0]))
+                )
+            self.assertEqual(lengths, list(range(1, 33)))
+
+    def test_flags(self):
+        a = list(m.cases(&quot;reg&quot;, False))
+        self.assertEqual(a[2][1][-2:], [1, 0])
+        self.assertEqual(a[4][1][-2:], [0, 1])
+        self.assertEqual(a[6][2], m.bits(9) * 2)
+        self.assertEqual(a[7][2], [0] * 16)
+
+    def test_timing(self):
+        for k in m.NAMES:
+            rows = list(m.cases(k, False))
+            ins, outs = m.PORTS[k]
+            T = 5000
+            code, c = m.deck(
+                k,
+                rows,
+                T,
+                1,
+                &quot;sf&quot;,
+                m.options([&quot;preview&quot;]),
+                [(i + 1) * T + 45 for i in range(len(rows) + 4)],
+            )
+            self.assertIn(&quot; snfp&quot;, code)
+            self.assertEqual(code.count(&quot; 20f&quot;), len(outs))
+            self.assertEqual(code.count(&quot;11ll_ckt&quot;), 4 * len(ins))
+            self.assertIn(&quot;AVG I(VVDD)&quot;, code)
+            self.assertNotIn(&quot;AVG I(VDRV)&quot;, code)
+            if k != &quot;cmp&quot;:
+                self.assertEqual(c[0][&quot;to_ps&quot;], 20045)
+                self.assertEqual(c[0][&quot;from_ps&quot;], 19545)
+                self.assertIn(&quot;5_async&quot;, [x[&quot;cycle&quot;] for x in c])
+                self.assertIn(&quot;FROM=15045.000000000p TO=90045.000000000p&quot;, code)
+            values = {x[&quot;id&quot;]: x[&quot;expected&quot;] for x in c}
+            self.assertFalse(m.judge(c, values, 1))
+            values[&quot;q2&quot;] = 0.5
+            del values[&quot;q3&quot;]
+            self.assertEqual(len(m.judge(c, values, 1)), 2)
+            self.assertEqual(c[3][&quot;status&quot;], &quot;MISSING&quot;)
+
+    def test_parse(self):
+        d = m.parse(
+            &quot;$DATA1\n.TITLE &#x27;test&#x27;\n q0 q1\n i_avg p_avg e_cyc alter#\n 0 1\n -1.2u 1.2e-6 6 1\n&quot;
+        )
+        self.assertAlmostEqual(d[&quot;e_cyc&quot;], d[&quot;p_avg&quot;] * 5000 * 1000)
+        self.assertAlmostEqual(m.parse(&quot;q0 = 2.4m&quot;)[&quot;q0&quot;], 0.0024)
+        self.assertNotIn(&quot;q0&quot;, m.parse(&quot;q0 q1\nfailed 0.1&quot;))
+
+    def test_limits(self):
+        self.assertEqual(m.CORNERS[&quot;fs&quot;], &quot;fnsp&quot;)
+        self.assertEqual(m.CORNERS[&quot;sf&quot;], &quot;snfp&quot;)
+        self.assertEqual(len(m.options([&quot;speed&quot;]).periods), 10)
+        for k, n in [(&quot;cmp&quot;, 26), (&quot;reg&quot;, 30), (&quot;top&quot;, 28)]:
+            self.assertEqual(len(sum(m.PORTS[k], [])), n)
+
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main(verbosity=2)
+</pre><h3>menu.py</h3><pre>import mms as m
+import os, sys, shutil, subprocess, tempfile, csv, re
+from pathlib import Path
+
+base = m.ROOT
+dut = base / &quot;dut&quot;
+runs = base / &quot;runs&quot;
+lib = Path(m.LIB)
+if not lib.is_file():
+    lib = Path(m.LIB.replace(&quot;/models/&quot;, &quot;/cmodels/&quot;))
+reset = &quot;high&quot;
+voltage = 1.0
+period = 5000
+patterns = {&quot;cmp&quot;: &quot;MMS_CMP.sp&quot;, &quot;reg&quot;: &quot;MMS_REG_CTRL.sp&quot;, &quot;top&quot;: &quot;MMS[0-9][0-9].sp&quot;}
+
+
+def ready():
+    ok = []
+    for k, pat in patterns.items():
+        files = list(dut.glob(pat))
+        if len(files) != 1:
+            print(k, &quot;缺网表&quot; if not files else &quot;有多个版本，请只保留一份&quot;, pat)
+            continue
+        try:
+            n, a, msg = m.inspect(files[0], k)
+            print(k, files[0].name, &quot;引脚通过 MOS=&quot;, n, &quot;WL_um2=&quot;, a, msg)
+            ok.append(k)
+        except Exception as e:
+            print(k, &quot;请检查接口或文件内容&quot;, repr(e))
+    return ok
+
+
+def status():
+    print(
+        &quot;目录&quot;,
+        base,
+        &quot;  Python&quot;,
+        sys.version.split()[0],
+        &quot; 可用空间 %.2f GiB&quot; % (shutil.disk_usage(base).free / 2**30),
+    )
+    print(
+        &quot;ALPS&quot;,
+        shutil.which(&quot;alps&quot;) or &quot;未找到&quot;,
+        &quot; 模型&quot;,
+        str(lib) if lib.is_file() else &quot;未找到&quot;,
+    )
+    ready()
+
+
+def probe():
+    if not shutil.which(&quot;alps&quot;) or not lib.is_file():
+        print(&quot;请检查课程工具环境和模型路径&quot;)
+        return
+    folder = Path(tempfile.mkdtemp(prefix=&quot;tutorial_&quot;, dir=str(base)))
+    print(&quot;教程反相器文件&quot;, folder)
+    # EDA tutorial section 4.2. No MMS circuit used.
+    code = (
+        &quot;&quot;&quot;SMIC 40nm LL CMOS Inverter Tutorial
+.lib &#x27;%s&#x27; tt
+.option post=binary
+.temp 25
+VVDD vdd 0 1.1
+VIN in 0 dc 0 PULSE(0 1.1 0.5n 20p 20p 1n 2n)
+MP out in vdd vdd p11ll_ckt w=400n l=40n
+MN out in 0 0 n11ll_ckt w=200n l=40n
+CLOAD out 0 20f
+.tran 5p 5n
+.meas tran tpHL TRIG V(in) VAL=0.55 RISE=1 TARG V(out) VAL=0.55 FALL=1
+.meas tran tpLH TRIG V(in) VAL=0.55 FALL=1 TARG V(out) VAL=0.55 RISE=1
+.meas tran i_avg AVG I(VVDD) FROM=0.5n TO=4.5n
+.meas tran p_avg PARAM=&#x27;-i_avg*1.1&#x27;
+.end
+&quot;&quot;&quot;
+        % lib
+    )
+    try:
+        v = m.sim(folder, &quot;inv&quot;, code)
+        if not all(v[x] &gt; 0 for x in (&quot;tphl&quot;, &quot;tplh&quot;, &quot;p_avg&quot;)):
+            raise ValueError(&quot;invalid measurement&quot;)
+        print(
+            &quot;ALPS OK | 教程反相器，非 MMS | tPHL %.3f ps, tPLH %.3f ps, P %.3f uW&quot;
+            % (v[&quot;tphl&quot;] * 1e12, v[&quot;tplh&quot;] * 1e12, v[&quot;p_avg&quot;] * 1e6)
+        )
+    except Exception:
+        for f in [&quot;inv.lis&quot;, &quot;inv.log&quot;, &quot;inv.mt0&quot;]:
+            p = folder / f
+            if p.exists():
+                print(f, p.read_text(errors=&quot;replace&quot;)[-600:])
+        raise
+
+
+def receive():
+    name = input(&quot;输入文件名 MMS_CMP.sp / MMS_REG_CTRL.sp / MMS两位组号.sp &gt; &quot;).strip()
+    if not re.fullmatch(r&quot;MMS(?:_CMP|_REG_CTRL|[0-9]{2})\.sp&quot;, name):
+        print(&quot;文件名不符合接口说明&quot;)
+        return
+    p = dut / name
+    if p.exists():
+        print(&quot;同名文件已存在。请在文件管理器手动备份移出后再导入。&quot;)
+        return
+    print(&quot;粘贴完整网表正文，最后另起一行输入 MMS_END 并回车。Ctrl+C 取消。&quot;)
+    lines = []
+    while True:
+        line = input()
+        if line.strip() == &quot;MMS_END&quot;:
+            break
+        lines.append(line)
+    k = &quot;cmp&quot; if &quot;_CMP&quot; in name else &quot;reg&quot; if &quot;_REG&quot; in name else &quot;top&quot;
+    text = &quot;\n&quot;.join(lines) + &quot;\n&quot;
+    if not re.search(r&quot;(?im)^\s*\.ends\b&quot;, text):
+        print(&quot;缺 .ends，未保存&quot;)
+        return
+    with tempfile.NamedTemporaryFile(&quot;w&quot;, dir=str(base), encoding=&quot;utf8&quot;) as f:
+        f.write(text)
+        f.flush()
+        m.inspect(Path(f.name), k)
+    with p.open(&quot;x&quot;, encoding=&quot;utf8&quot;) as f:
+        f.write(text)
+    print(&quot;已保存&quot;, p)
+    ready()
+
+
+def report():
+    files = sorted(runs.glob(&quot;*/summary.csv&quot;))
+    if not files:
+        print(&quot;没有测试记录&quot;)
+        return
+    p = files[-1]
+    print(p)
+    with p.open() as f:
+        rows = list(csv.DictReader(f))
+    print(&quot;模块 角 V T_ps 状态 P_uW E_fJ ET_fJ_ps CMP延迟_ps MOS WL_um2 首错&quot;)
+    for r in rows:
+        print(
+            &quot; &quot;.join(
+                r[x] or &quot;-&quot;
+                for x in &quot;module corner V T_ps status P_uW E_fJ ET_fJ_ps cmp_max_delay_ps mos_count sum_WL_um2 first&quot;.split()
+            ),
+            r[&quot;note&quot;],
+        )
+    best = p.parent / &quot;shortest_pass.csv&quot;
+    if best.exists():
+        with best.open() as f:
+            for r in csv.DictReader(f):
+                print(&quot;本轮最短通过间隔&quot;, r[&quot;module&quot;], r[&quot;T_ps&quot;], &quot;ps&quot;)
+    if any(r[&quot;status&quot;] == &quot;ERROR&quot; for r in rows):
+        for log in sorted(p.parent.glob(&quot;*/*.lis&quot;))[-2:]:
+            print(log, log.read_text(errors=&quot;replace&quot;)[-450:])
+
+
+def perform(x):
+    global reset, voltage, period
+    if x == &quot;1&quot;:
+        status()
+        subprocess.run([sys.executable, &quot;-B&quot;, &quot;selftest.py&quot;], check=True)
+        probe()
+        return
+    if x == &quot;2&quot;:
+        receive()
+        return
+    if x == &quot;7&quot;:
+        report()
+        return
+    if x == &quot;8&quot;:
+        r = input(&quot;复位 high / low [回车保持] &gt; &quot;).strip() or reset
+        v = float(input(&quot;额定电压 V [回车保持] &gt; &quot;) or voltage)
+        t = int(input(&quot;周期 ps [回车保持] &gt; &quot;) or period)
+        if r not in [&quot;high&quot;, &quot;low&quot;] or not 0 &lt; v &lt;= 1.1 or t &lt; 100:
+            print(&quot;参数无效&quot;)
+            return
+        reset, voltage, period = r, v, t
+        return
+    if x == &quot;9&quot;:
+        m.run(
+            m.options(
+                [
+                    &quot;preview&quot;,
+                    &quot;all&quot;,
+                    &quot;--reset&quot;,
+                    reset,
+                    &quot;--vnom&quot;,
+                    str(voltage),
+                    &quot;--periods&quot;,
+                    str(period),
+                    &quot;--lib&quot;,
+                    str(lib),
+                ]
+            )
+        )
+        print(&quot;仅预览，无实测数据&quot;)
+        return
+    if x not in [&quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6&quot;]:
+        return
+    ok = ready()
+    if not ok or not shutil.which(&quot;alps&quot;) or not lib.is_file():
+        print(&quot;需要至少一份网表、ALPS 和工艺库&quot;)
+        return
+    k = input(&quot;输入 &quot; + &quot;/&quot;.join(ok) + &quot;，回车测全部已就绪模块 &gt; &quot;).strip()
+    if k and k not in ok:
+        return
+    args = [&quot;--reset&quot;, reset, &quot;--vnom&quot;, str(voltage), &quot;--lib&quot;, str(lib)]
+    if x == &quot;4&quot;:
+        periods = input(&quot;周期列表 ps，英文逗号分隔，回车默认粗扫 &gt; &quot;).strip()
+        if periods:
+            args += [&quot;--periods&quot;, periods]
+    else:
+        args += [&quot;--periods&quot;, str(period)]
+    if x == &quot;6&quot;:
+        args += [&quot;--full&quot;]
+    targets = [k] if k else ok
+    if len(targets) == 3:
+        targets = [&quot;all&quot;]
+    for target in targets:
+        m.run(
+            m.options(
+                [{&quot;3&quot;: &quot;smoke&quot;, &quot;4&quot;: &quot;speed&quot;, &quot;5&quot;: &quot;pvt&quot;, &quot;6&quot;: &quot;smoke&quot;}[x], target]
+                + args
+            )
+        )
+        report()
+
+
+if __name__ == &quot;__main__&quot;:
+    status()
+    while True:
+        print(
+            &quot;\nMMS | reset=%s  Vnom=%g V  T=%d ps  （参数仅本次会话有效）&quot;
+            % (reset, voltage, period)
+        )
+        print(
+            &quot;1 环境自检+教程反相器   2 粘贴网表   3 功能与PPA初测\n4 扫周期   5 PVT十五点   6 长度1至32扩展测   7 最近一份汇总\n8 调参数   9 离线预览   0 退出&quot;
+        )
+        try:
+            x = input(&quot;MMS &gt; &quot;).strip()
+            if x == &quot;0&quot;:
+                break
+            perform(x)
+        except EOFError:
+            break
+        except KeyboardInterrupt:
+            print(&quot;\n已中断&quot;)
+        except (Exception, SystemExit) as e:
+            print(&quot;未完成&quot;, repr(e))
+</pre><h3>menu.sh</h3><pre>#!/bin/bash
+MMS_ROOT=$(cd &quot;$(dirname &quot;$0&quot;)&quot; &amp;&amp; pwd) || exit 1
+cd &quot;$MMS_ROOT&quot; || exit 1
+if [ -r /share/EDA/soft2/empyrean/setup.bash ]; then
+  source /share/EDA/soft2/empyrean/setup.bash
+fi
+cd &quot;$MMS_ROOT&quot; || exit 1
+mkdir -p dut runs || exit 1
+export PYTHONIOENCODING=utf-8
+exec python3 -B menu.py
+</pre></details><script>async function copyIt(n){let a=document.getElementById('t'+n),o=document.getElementById('o'+n);a.focus();a.select();try{await navigator.clipboard.writeText(a.value);o.textContent='已复制，请发送到远程'}catch(e){o.textContent=document.execCommand('copy')?'已复制':'已选中，请按 Ctrl+C'}}</script></html>
